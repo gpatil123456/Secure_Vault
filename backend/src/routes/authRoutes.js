@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { register, login, me, setPublicKey, getPublicKey } from '../controllers/authController.js';
+import { auth } from '../middleware/auth.js';
+const router = Router();
+router.post('/register', register);
+router.post('/login', login);
+router.get('/me', auth, me);
+router.put('/public-key', auth, setPublicKey);
+router.get('/public-key', auth, getPublicKey);
+export default router;

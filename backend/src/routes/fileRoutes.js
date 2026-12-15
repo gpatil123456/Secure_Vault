@@ -1,0 +1,15 @@
+import { Router } from 'express';
+import { auth } from '../middleware/auth.js';
+import { initUpload, putChunk, completeUpload, listFiles, getChunk, shareFile, getEnvelope, revokeShare, listShares } from '../controllers/fileController.js';
+const router = Router();
+router.use(auth);
+router.post('/init', initUpload);
+router.put('/:fileId/chunks/:index', putChunk);
+router.post('/:fileId/complete', completeUpload);
+router.get('/', listFiles);
+router.get('/:fileId/chunks/:index', getChunk);
+router.post('/:fileId/share', shareFile);
+router.get('/:fileId/key-envelope', getEnvelope);
+router.get('/:fileId/shares', listShares);
+router.delete('/:fileId/shares/:shareId', revokeShare);
+export default router;
